@@ -1,0 +1,65 @@
+[
+  {
+    "ornek": "basarili",
+    "istek": {
+      "canak_uzunluk": 5.1,
+      "canak_genislik": 3.5,
+      "tac_uzunluk": 1.4,
+      "tac_genislik": 0.2
+    },
+    "durum_kodu": 200,
+    "yanit": {
+      "tahmin": "setosa",
+      "guven": 0.981
+    }
+  },
+  {
+    "ornek": "hatali_girdi",
+    "istek": {
+      "canak_uzunluk": "uzun",
+      "canak_genislik": 3.5,
+      "tac_uzunluk": 1.4,
+      "tac_genislik": 0.2
+    },
+    "durum_kodu": 422,
+    "yanit": {
+      "detail": [
+        {
+          "type": "float_parsing",
+          "loc": [
+            "body",
+            "canak_uzunluk"
+          ],
+          "msg": "Input should be a valid number, unable to parse string as a number",
+          "input": "uzun"
+        }
+      ]
+    }
+  },
+  {
+    "ornek": "eksik_alan",
+    "istek": {
+      "canak_uzunluk": 5.1,
+      "canak_genislik": 3.5,
+      "tac_uzunluk": 1.4
+    },
+    "durum_kodu": 422,
+    "yanit": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "tac_genislik"
+          ],
+          "msg": "Field required",
+          "input": {
+            "canak_uzunluk": 5.1,
+            "canak_genislik": 3.5,
+            "tac_uzunluk": 1.4
+          }
+        }
+      ]
+    }
+  }
+]
